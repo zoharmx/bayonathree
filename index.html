@@ -1,92 +1,135 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bayona Law Group | Abogado de Accidentes en California</title>
+    <title>Bayona Law Group | Accident Attorney in California</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a365d;
-            --secondary: #d4af37;
-            --accent: #e53e3e;
-            --light: #f7fafc;
-            --dark: #2d3748;
-            --gray: #718096;
+            /* Dark Theme Colors */
+            --primary-dark: #0a1929;
+            --secondary-dark: #0d2136;
+            --tertiary-dark: #132f4c;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #e6c44f;
+            --bg-dark: #0a0a0a;
+            --bg-card: #121212;
+            --bg-elevated: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #808080;
+            --border-color: #2a2a2a;
+            --gradient-primary: linear-gradient(135deg, #0a1929 0%, #0d2136 50%, #132f4c 100%);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #e6c44f 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: var(--light);
-            color: var(--dark);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
             line-height: 1.6;
+            overflow-x: hidden;
         }
-        
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
         .container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            background:
+                radial-gradient(circle at 20% 50%, var(--accent-gold) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--primary-dark) 0%, transparent 50%);
+        }
+
         /* Header Styles */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, #2a4365 100%);
+            background: rgba(10, 25, 41, 0.95);
+            backdrop-filter: blur(20px);
             color: white;
             padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
         }
-        
+
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
-        
+
         .logo-icon {
             font-size: 2rem;
-            color: var(--secondary);
+            color: var(--accent-gold);
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
         }
-        
+
         .logo-text {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        
+
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 2.5rem;
         }
-        
+
         .nav-link {
-            color: white;
+            color: var(--text-secondary);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
             position: relative;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
         }
-        
+
         .nav-link:hover {
-            color: var(--secondary);
+            color: var(--accent-gold);
         }
-        
+
         .nav-link::after {
             content: '';
             position: absolute;
@@ -94,35 +137,43 @@
             left: 0;
             width: 0;
             height: 2px;
-            background-color: var(--secondary);
-            transition: width 0.3s;
+            background: var(--gradient-gold);
+            transition: width 0.3s ease;
         }
-        
+
         .nav-link:hover::after {
             width: 100%;
         }
-        
+
         .language-switcher {
             display: flex;
             gap: 10px;
         }
-        
+
         .lang-btn {
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
         }
-        
+
+        .lang-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
         .lang-btn.active {
-            background: var(--secondary);
-            color: var(--primary);
-            border-color: var(--secondary);
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
         }
-        
+
         .mobile-menu-btn {
             display: none;
             background: none;
@@ -131,644 +182,1108 @@
             font-size: 1.5rem;
             cursor: pointer;
         }
-        
+
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            position: relative;
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.95) 0%, rgba(13, 33, 54, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
             color: white;
-            padding: 6rem 0;
+            padding: 8rem 0;
             text-align: center;
+            overflow: hidden;
         }
-        
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(10, 10, 10, 0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
         .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
             line-height: 1.2;
+            font-weight: 900;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            animation: fadeInUp 1s ease-out;
         }
-        
+
+        .hero h1 .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
         .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--text-secondary);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
         }
-        
+
         .cta-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 1.5rem;
             justify-content: center;
             margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
         }
-        
+
         .btn {
-            padding: 12px 30px;
-            border-radius: 30px;
+            padding: 16px 40px;
+            border-radius: 50px;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.3s;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-block;
             cursor: pointer;
             border: none;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
         .btn-primary {
-            background-color: var(--secondary);
-            color: var(--primary);
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
         }
-        
+
         .btn-primary:hover {
-            background-color: #e6c44f;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.6);
         }
-        
+
         .btn-secondary {
-            background-color: transparent;
+            background: transparent;
             color: white;
-            border: 2px solid white;
+            border: 2px solid var(--accent-gold);
         }
-        
+
         .btn-secondary:hover {
-            background-color: white;
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.3);
         }
-        
-        /* Features Section */
-        .features {
-            padding: 5rem 0;
-            background-color: white;
+
+        /* Proven Results Section - NEW */
+        .proven-results {
+            padding: 6rem 0;
+            background: var(--bg-card);
+            position: relative;
         }
-        
+
+        .proven-results::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
         .section-title {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
-        
+
         .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
+            font-size: 3rem;
+            color: var(--text-primary);
             margin-bottom: 1rem;
+            font-weight: 900;
         }
-        
+
+        .section-title h2 .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
         .section-title p {
-            color: var(--gray);
+            color: var(--text-secondary);
             max-width: 700px;
             margin: 0 auto;
+            font-size: 1.1rem;
         }
-        
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .result-card {
+            background: var(--bg-elevated);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .result-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .result-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .result-amount {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-case-type {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .result-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* AI Assistant Showcase Section - NEW */
+        .ai-showcase {
+            padding: 6rem 0;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .ai-showcase-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ai-info h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .ai-info .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ai-info p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .ai-features li {
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .ai-features li i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        .ai-demo-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .ai-demo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .ai-demo-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .ai-interaction {
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-demo-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .ai-demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: var(--bg-dark);
+        }
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
         }
-        
+
         .feature-card {
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
+            background: var(--bg-elevated);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
         .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-12px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-xl);
         }
-        
+
         .feature-icon {
-            font-size: 3rem;
-            color: var(--secondary);
+            font-size: 3.5rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
         }
-        
+
         .feature-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            color: var(--primary);
+            color: var(--text-primary);
         }
-        
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
         /* Calculator Section */
         .calculator {
-            padding: 5rem 0;
-            background: linear-gradient(135deg, #f6f9fc 0%, #e9f2fa 100%);
+            padding: 6rem 0;
+            background: var(--bg-card);
         }
-        
+
         .calculator-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
             align-items: center;
         }
-        
+
         .calculator-form {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: var(--bg-elevated);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
         }
-        
+
         .form-group {
             margin-bottom: 1.5rem;
         }
-        
+
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
             font-weight: 500;
-            color: var(--dark);
+            color: var(--text-primary);
+            font-size: 0.95rem;
         }
-        
+
         .form-control {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             font-size: 1rem;
-            transition: border 0.3s;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            color: var(--text-primary);
         }
-        
+
         .form-control:focus {
             outline: none;
-            border-color: var(--secondary);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
-        
+
         .calculator-result {
-            background: var(--primary);
-            color: white;
-            padding: 2.5rem;
-            border-radius: 10px;
+            background: var(--gradient-primary);
+            padding: 3rem;
+            border-radius: 20px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(212, 175, 55, 0.2);
         }
-        
-        .result-amount {
-            font-size: 3rem;
+
+        .result-amount-calc {
+            font-size: 4rem;
             font-weight: 700;
             margin: 1.5rem 0;
-            color: var(--secondary);
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
         }
-        
+
         /* Testimonials */
         .testimonials {
-            padding: 5rem 0;
-            background-color: white;
+            padding: 6rem 0;
+            background: var(--bg-dark);
         }
-        
+
         .testimonials-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
         }
-        
+
         .testimonial-card {
-            background: var(--light);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background: var(--bg-elevated);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
             position: relative;
+            transition: all 0.4s ease;
         }
-        
+
         .testimonial-card::before {
             content: """;
-            font-size: 5rem;
-            color: var(--secondary);
+            font-size: 6rem;
+            color: var(--accent-gold);
             position: absolute;
             top: -10px;
-            left: 10px;
+            left: 20px;
             opacity: 0.2;
             font-family: Georgia, serif;
         }
-        
-        .testimonial-text {
-            margin-bottom: 1.5rem;
-            font-style: italic;
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-xl);
         }
-        
+
+        .testimonial-text {
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
         .testimonial-author {
             display: flex;
             align-items: center;
             gap: 1rem;
         }
-        
+
         .author-avatar {
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background-color: var(--primary);
+            background: var(--gradient-gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--primary-dark);
             font-weight: bold;
         }
-        
+
         .author-info h4 {
-            color: var(--primary);
+            color: var(--text-primary);
             margin-bottom: 0.2rem;
         }
-        
+
         .author-info p {
-            color: var(--gray);
+            color: var(--text-tertiary);
             font-size: 0.9rem;
         }
-        
-        /* Results Section */
-        .results {
-            padding: 5rem 0;
-            background: linear-gradient(135deg, var(--primary) 0%, #2a4365 100%);
-            color: white;
-        }
-        
-        .results-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .result-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .result-amount-large {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-        
-        .result-desc {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-        
-        /* Blog Section */
-        .blog {
-            padding: 5rem 0;
-            background: linear-gradient(135deg, #f6f9fc 0%, #e9f2fa 100%);
-        }
-        
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .blog-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
-        }
-        
-        .blog-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .blog-image {
-            height: 200px;
-            background-color: var(--primary);
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .blog-content {
-            padding: 1.5rem;
-        }
-        
-        .blog-meta {
+
+        .rating {
             display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            gap: 0.3rem;
+            margin-top: 0.5rem;
+        }
+
+        .rating i {
+            color: var(--accent-gold);
             font-size: 0.9rem;
-            color: var(--gray);
         }
-        
-        .blog-title {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-        
-        .blog-excerpt {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-        }
-        
+
         /* About Section */
         .about {
-            padding: 5rem 0;
-            background-color: white;
+            padding: 6rem 0;
+            background: var(--bg-card);
         }
-        
+
         .about-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
             align-items: center;
         }
-        
+
         .about-image {
-            border-radius: 10px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            height: 500px;
-            background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            box-shadow: var(--shadow-xl);
+            height: 600px;
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.8) 0%, rgba(13, 33, 54, 0.8) 100%),
+                        url('https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
+            border: 1px solid var(--border-color);
+            position: relative;
         }
-        
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+        }
+
         .about-content h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
+            font-size: 3rem;
             margin-bottom: 1.5rem;
+            font-weight: 900;
         }
-        
+
+        .about-content .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
         .about-content p {
             margin-bottom: 1.5rem;
-            color: var(--gray);
+            color: var(--text-secondary);
+            line-height: 1.8;
         }
-        
-        /* Contact Section */
-        .contact {
-            padding: 5rem 0;
-            background: linear-gradient(135deg, var(--primary) 0%, #2a4365 100%);
-            color: white;
+
+        .education-list {
+            list-style: none;
+            margin-top: 1.5rem;
         }
-        
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-        
-        .contact-info h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .contact-info p {
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-        
-        .contact-details {
-            margin-bottom: 2rem;
-        }
-        
-        .contact-item {
+
+        .education-list li {
+            margin-bottom: 1rem;
             display: flex;
             align-items: center;
             gap: 1rem;
-            margin-bottom: 1rem;
+            color: var(--text-secondary);
         }
-        
-        .contact-icon {
+
+        .education-list i {
+            color: var(--accent-gold);
             font-size: 1.2rem;
-            color: var(--secondary);
-            width: 30px;
         }
-        
-        .contact-form {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: var(--gradient-primary);
         }
-        
-        .contact-form h3 {
-            color: var(--primary);
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
             margin-bottom: 1.5rem;
-            text-align: center;
+            font-weight: 900;
         }
-        
-        /* AI Assistant */
-        .ai-assistant {
+
+        .contact-info p {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form h3 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        /* AI Assistant Floating */
+        .ai-assistant-float {
             position: fixed;
             bottom: 30px;
             right: 30px;
             z-index: 1000;
         }
-        
+
         .ai-toggle {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
-            background: var(--primary);
-            color: white;
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 2rem;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: float 3s ease-in-out infinite;
         }
-        
+
         .ai-toggle:hover {
-            background: var(--secondary);
-            color: var(--primary);
-            transform: scale(1.1);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 12px 48px rgba(212, 175, 55, 0.7);
         }
-        
+
         .ai-chatbot {
             position: absolute;
-            bottom: 70px;
+            bottom: 90px;
             right: 0;
-            width: 350px;
-            height: 500px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 420px;
+            height: 600px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
             display: none;
             flex-direction: column;
             overflow: hidden;
+            border: 1px solid var(--border-color);
+            animation: slideUp 0.4s ease-out;
         }
-        
+
         .ai-header {
-            background: var(--primary);
+            background: var(--gradient-primary);
             color: white;
-            padding: 1rem;
+            padding: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid var(--border-color);
         }
-        
+
         .ai-title {
             font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
         }
-        
+
         .ai-close {
             background: none;
             border: none;
             color: white;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             cursor: pointer;
+            transition: all 0.3s ease;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
         }
-        
+
+        .ai-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
         .ai-messages {
             flex: 1;
-            padding: 1rem;
+            padding: 1.5rem;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            background: var(--bg-dark);
         }
-        
+
+        .ai-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .ai-messages::-webkit-scrollbar-track {
+            background: var(--bg-card);
+        }
+
+        .ai-messages::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
         .message {
-            padding: 10px 15px;
+            padding: 12px 18px;
             border-radius: 18px;
             max-width: 80%;
-            line-height: 1.4;
+            line-height: 1.5;
+            animation: messageSlide 0.3s ease-out;
         }
-        
+
         .user-message {
-            background: var(--primary);
-            color: white;
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
             align-self: flex-end;
             border-bottom-right-radius: 5px;
         }
-        
+
         .ai-message {
-            background: #f1f1f1;
-            color: var(--dark);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
             align-self: flex-start;
             border-bottom-left-radius: 5px;
+            border: 1px solid var(--border-color);
         }
-        
+
         .ai-input {
-            padding: 1rem;
-            border-top: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
             display: flex;
-            gap: 10px;
+            gap: 12px;
+            background: var(--bg-card);
         }
-        
+
         .ai-input-field {
             flex: 1;
-            padding: 10px 15px;
-            border: 1px solid #e2e8f0;
-            border-radius: 30px;
+            padding: 12px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
             outline: none;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
         }
-        
-        .ai-send {
-            background: var(--primary);
-            color: white;
+
+        .ai-input-field:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .ai-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .ai-send, .ai-voice {
+            background: var(--gradient-gold);
+            color: var(--primary-dark);
             border: none;
-            width: 40px;
-            height: 40px;
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.3s ease;
         }
-        
+
+        .ai-send:hover, .ai-voice:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.5);
+        }
+
+        .ai-voice.listening {
+            background: #ef4444;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
         /* Footer */
         footer {
-            background: var(--dark);
+            background: var(--bg-card);
             color: white;
-            padding: 4rem 0 2rem;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid var(--border-color);
         }
-        
+
         .footer-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            gap: 3rem;
             margin-bottom: 3rem;
         }
-        
+
         .footer-col h3 {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             margin-bottom: 1.5rem;
-            color: var(--secondary);
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        
+
         .footer-links {
             list-style: none;
         }
-        
+
         .footer-links li {
             margin-bottom: 0.8rem;
         }
-        
+
         .footer-links a {
-            color: #cbd5e0;
+            color: var(--text-secondary);
             text-decoration: none;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
+            display: inline-block;
         }
-        
+
         .footer-links a:hover {
-            color: var(--secondary);
+            color: var(--accent-gold);
+            transform: translateX(5px);
         }
-        
+
         .footer-bottom {
             text-align: center;
             padding-top: 2rem;
-            border-top: 1px solid #4a5568;
-            color: #a0aec0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-tertiary);
         }
-        
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .calculator-container, .about-container, .contact-container {
-                grid-template-columns: 1fr;
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
             }
-            
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(0.95);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
             .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title h2 {
                 font-size: 2.5rem;
             }
         }
-        
+
+        @media (max-width: 992px) {
+            .calculator-container,
+            .about-container,
+            .contact-container,
+            .ai-showcase-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-menu {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
             }
-            
+
+            .nav-menu.active {
+                display: flex;
+            }
+
             .mobile-menu-btn {
                 display: block;
             }
-            
+
             .cta-buttons {
                 flex-direction: column;
                 align-items: center;
             }
-            
+
             .hero h1 {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
-            
+
             .section-title h2 {
                 font-size: 2rem;
             }
-            
+
             .ai-chatbot {
-                width: 300px;
-                height: 450px;
+                width: calc(100vw - 40px);
+                height: 500px;
+            }
+
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
             }
         }
-        
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.8s ease-out;
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
 <body>
+    <div class="bg-animation"></div>
+
     <!-- Header -->
     <header>
         <div class="container header-container">
@@ -776,28 +1291,27 @@
                 <div class="logo-icon">
                     <i class="fas fa-balance-scale"></i>
                 </div>
-                <div class="logo-text">Bayona Law Group</div>
+                <div class="logo-text" data-i18n="siteName">Bayona Law Group</div>
             </div>
-            
+
             <nav>
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link">Inicio</a></li>
-                    <li><a href="#services" class="nav-link">Servicios</a></li>
-                    <li><a href="#results" class="nav-link">Resultados</a></li>
-                    <li><a href="#about" class="nav-link">Sobre Eber</a></li>
-                    <li><a href="#calculator" class="nav-link">Calculadora</a></li>
-                    <li><a href="#testimonials" class="nav-link">Testimonios</a></li>
-                    <li><a href="#blog" class="nav-link">Blog</a></li>
-                    <li><a href="#contact" class="nav-link">Contacto</a></li>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#results" class="nav-link" data-i18n="nav.results">Results</a></li>
+                    <li><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav.about">About Eber</a></li>
+                    <li><a href="#calculator" class="nav-link" data-i18n="nav.calculator">Calculator</a></li>
+                    <li><a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
                 </ul>
             </nav>
-            
+
             <div class="language-switcher">
-                <button class="lang-btn active">ES</button>
-                <button class="lang-btn">EN</button>
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="es">ES</button>
             </div>
-            
-            <button class="mobile-menu-btn">
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -806,11 +1320,147 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h1>Abogado de Accidentes en California</h1>
-            <p>Representación legal experta para víctimas de accidentes. Millones recuperados para nuestros clientes. Consulta gratuita 24/7.</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Consulta Gratuita</a>
-                <a href="tel:13236323061" class="btn btn-secondary">Llámanos Ahora</a>
+            <div class="hero-content">
+                <h1>
+                    <span data-i18n="hero.title1">Accident Attorney in</span>
+                    <span class="highlight">California</span>
+                </h1>
+                <p data-i18n="hero.subtitle">Expert legal representation for accident victims. Millions recovered for our clients. Free consultation 24/7.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Free Consultation</a>
+                    <a href="tel:13236323061" class="btn btn-secondary" data-i18n="hero.cta2">Call Us Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proven Results Section -->
+    <section class="proven-results" id="results">
+        <div class="container">
+            <div class="section-title">
+                <h2><span class="highlight" data-i18n="results.title1">Proven Results</span></h2>
+                <p data-i18n="results.subtitle">Millions Recovered for Our Clients. Here Are Some of Our Victories.</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-amount">$204.5M</div>
+                    <div class="result-case-type" data-i18n="results.case1.title">Pedestrian Fatality</div>
+                    <p class="result-description" data-i18n="results.case1.desc">Compensation for a family in Mexico after the tragic loss of a loved one in a pedestrian accident in California.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$8.5M</div>
+                    <div class="result-case-type" data-i18n="results.case2.title">Bus vs. Car Collision</div>
+                    <p class="result-description" data-i18n="results.case2.desc">Million-dollar settlement for a victim injured in a bus and car collision on the 405 freeway, resulting in serious injuries.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$6M</div>
+                    <div class="result-case-type" data-i18n="results.case3.title">Commercial Truck vs. Auto</div>
+                    <p class="result-description" data-i18n="results.case3.desc">Our client was involved in an accident between a commercial truck and their car in San Diego, CA. This result was possible thanks to our experience.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$4.5M</div>
+                    <div class="result-case-type" data-i18n="results.case4.title">Freeway Truck vs. Auto Collision</div>
+                    <p class="result-description" data-i18n="results.case4.desc">Collision between a truck and a car on Freeway 15. We successfully proved the truck driver's negligence and secured justice for our client.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$4.2M</div>
+                    <div class="result-case-type" data-i18n="results.case5.title">Private Property Fall</div>
+                    <p class="result-description" data-i18n="results.case5.desc">The plaintiff suffered a traumatic brain injury after falling through a sidewalk opening near the entrance of a bar.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$3.5M</div>
+                    <div class="result-case-type" data-i18n="results.case6.title">Bus vs. Pedestrian</div>
+                    <p class="result-description" data-i18n="results.case6.desc">A school bus made a left turn at an intersection and struck a pedestrian due to the driver's negligence in not yielding the right of way.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$2M</div>
+                    <div class="result-case-type" data-i18n="results.case7.title">Injured Car Passenger</div>
+                    <p class="result-description" data-i18n="results.case7.desc">$2 million settlement for a passenger injured in a car accident on Freeway 5. Our team fought to get the compensation our client deserved.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$2M</div>
+                    <div class="result-case-type" data-i18n="results.case8.title">Warehouse Negligence</div>
+                    <p class="result-description" data-i18n="results.case8.desc">Lack of safety measures caused a work negligence accident for our client who worked in a tile warehouse, causing injuries.</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-amount">$1M</div>
+                    <div class="result-case-type" data-i18n="results.case9.title">Tenant Fall</div>
+                    <p class="result-description" data-i18n="results.case9.desc">Our client fell from a staircase while working on the remodeling-construction of an apartment building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Showcase Section -->
+    <section class="ai-showcase" id="ai-assistant">
+        <div class="container">
+            <div class="ai-showcase-content">
+                <div class="ai-info">
+                    <h2>
+                        <span data-i18n="ai.title1">Meet Our</span>
+                        <span class="highlight" data-i18n="ai.title2">AI Legal Assistant</span>
+                    </h2>
+                    <p data-i18n="ai.desc1">Experience the future of legal consultation with our advanced AI-powered assistant. Available 24/7 to answer your questions, schedule consultations, and provide initial case assessments.</p>
+                    <p data-i18n="ai.desc2">Powered by cutting-edge technology including natural language processing and text-to-speech capabilities, our AI assistant provides a conversational experience that feels natural and intuitive.</p>
+
+                    <ul class="ai-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="ai.feature1">24/7 Instant Responses</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="ai.feature2">Voice Interaction with TTS Technology</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="ai.feature3">Multilingual Support (English & Spanish)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="ai.feature4">Instant Case Evaluation</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="ai.feature5">Easy Appointment Scheduling</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="ai-demo-container">
+                    <div class="ai-demo-header">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-demo-info">
+                            <h3 data-i18n="ai.assistantName">Legal AI Assistant</h3>
+                            <div class="ai-status">
+                                <span class="status-dot"></span>
+                                <span data-i18n="ai.status">Online & Ready to Help</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-interaction">
+                        <div class="message ai-message" data-i18n="ai.demo.message">
+                            Hello! I'm your AI legal assistant. I can help you understand your rights, estimate your case value, and connect you with our expert legal team. How can I assist you today?
+                        </div>
+                    </div>
+
+                    <button class="ai-demo-btn" onclick="document.getElementById('ai-chatbot').style.display='flex'">
+                        <i class="fas fa-comments"></i>
+                        <span data-i18n="ai.demo.cta">Start Conversation</span>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -819,73 +1469,41 @@
     <section class="features" id="services">
         <div class="container">
             <div class="section-title">
-                <h2>Servicios Legales Especializados</h2>
-                <p>Representamos a víctimas de accidentes en todos los tipos de casos de lesiones personales</p>
+                <h2><span class="highlight" data-i18n="services.title">Specialized Legal Services</span></h2>
+                <p data-i18n="services.subtitle">We represent accident victims in all types of personal injury cases</p>
             </div>
-            
+
             <div class="features-grid">
-                <div class="feature-card fade-in">
+                <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-car-crash"></i>
                     </div>
-                    <h3>Accidentes de Auto</h3>
-                    <p>Representación especializada en colisiones vehiculares, incluyendo accidentes de coche, motocicleta y camiones.</p>
+                    <h3 data-i18n="services.auto.title">Auto Accidents</h3>
+                    <p data-i18n="services.auto.desc">Specialized representation in vehicular collisions, including car, motorcycle and truck accidents.</p>
                 </div>
-                
-                <div class="feature-card fade-in">
+
+                <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-user-injured"></i>
                     </div>
-                    <h3>Lesiones Personales</h3>
-                    <p>Compensación por lesiones corporales, cerebrales, de médula espinal y otras lesiones graves.</p>
+                    <h3 data-i18n="services.personal.title">Personal Injury</h3>
+                    <p data-i18n="services.personal.desc">Compensation for bodily, brain, spinal cord injuries and other serious injuries.</p>
                 </div>
-                
-                <div class="feature-card fade-in">
+
+                <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-building"></i>
                     </div>
-                    <h3>Responsabilidad de Propiedad</h3>
-                    <p>Casos de resbalones y caídas, condiciones peligrosas en propiedades y negligencia en seguridad.</p>
+                    <h3 data-i18n="services.property.title">Property Liability</h3>
+                    <p data-i18n="services.property.desc">Slip and fall cases, dangerous property conditions and security negligence.</p>
                 </div>
-                
-                <div class="feature-card fade-in">
+
+                <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-user-friends"></i>
                     </div>
-                    <h3>Muerte por Negligencia</h3>
-                    <p>Representación compasiva para familias que han perdido seres queridos debido a negligencia.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results Section -->
-    <section class="results" id="results">
-        <div class="container">
-            <div class="section-title">
-                <h2>Resultados Comprobados</h2>
-                <p>Hemos recuperado millones de dólares para nuestros clientes en casos de accidentes</p>
-            </div>
-            
-            <div class="results-container">
-                <div class="result-card fade-in">
-                    <div class="result-amount-large">$14.5M</div>
-                    <div class="result-desc">Peatón fallecido tras ser atropellado</div>
-                </div>
-                
-                <div class="result-card fade-in">
-                    <div class="result-amount-large">$6.5M</div>
-                    <div class="result-desc">Choque de autobús vs auto</div>
-                </div>
-                
-                <div class="result-card fade-in">
-                    <div class="result-amount-large">$5M</div>
-                    <div class="result-desc">Camión comercial vs auto</div>
-                </div>
-                
-                <div class="result-card fade-in">
-                    <div class="result-amount-large">$4.5M</div>
-                    <div class="result-desc">Choque camión vs auto en freeway</div>
+                    <h3 data-i18n="services.wrongful.title">Wrongful Death</h3>
+                    <p data-i18n="services.wrongful.desc">Compassionate representation for families who have lost loved ones due to negligence.</p>
                 </div>
             </div>
         </div>
@@ -895,55 +1513,55 @@
     <section class="calculator" id="calculator">
         <div class="container">
             <div class="section-title">
-                <h2>Calculadora de Compensación</h2>
-                <p>Estime el valor potencial de su caso de accidente (solo con fines informativos)</p>
+                <h2><span class="highlight" data-i18n="calculator.title">Compensation Calculator</span></h2>
+                <p data-i18n="calculator.subtitle">Estimate the potential value of your accident case (for informational purposes only)</p>
             </div>
-            
+
             <div class="calculator-container">
                 <div class="calculator-form">
                     <form id="compensation-calculator">
                         <div class="form-group">
-                            <label for="accident-type">Tipo de Accidente</label>
+                            <label for="accident-type" data-i18n="calculator.accidentType">Accident Type</label>
                             <select id="accident-type" class="form-control">
-                                <option value="">Seleccione un tipo</option>
-                                <option value="car">Accidente de Auto</option>
-                                <option value="motorcycle">Accidente de Motocicleta</option>
-                                <option value="truck">Accidente de Camión</option>
-                                <option value="slip">Resbalón y Caída</option>
-                                <option value="pedestrian">Accidente de Peatón</option>
-                                <option value="work">Accidente Laboral</option>
+                                <option value="" data-i18n="calculator.selectType">Select a type</option>
+                                <option value="car" data-i18n="calculator.types.car">Car Accident</option>
+                                <option value="motorcycle" data-i18n="calculator.types.motorcycle">Motorcycle Accident</option>
+                                <option value="truck" data-i18n="calculator.types.truck">Truck Accident</option>
+                                <option value="slip" data-i18n="calculator.types.slip">Slip and Fall</option>
+                                <option value="pedestrian" data-i18n="calculator.types.pedestrian">Pedestrian Accident</option>
+                                <option value="work" data-i18n="calculator.types.work">Work Accident</option>
                             </select>
                         </div>
-                        
+
                         <div class="form-group">
-                            <label for="medical-bills">Gastos Médicos ($)</label>
-                            <input type="number" id="medical-bills" class="form-control" placeholder="Ej: 10000">
+                            <label for="medical-bills" data-i18n="calculator.medicalBills">Medical Expenses ($)</label>
+                            <input type="number" id="medical-bills" class="form-control" placeholder="e.g. 10000">
                         </div>
-                        
+
                         <div class="form-group">
-                            <label for="lost-wages">Salarios Perdidos ($)</label>
-                            <input type="number" id="lost-wages" class="form-control" placeholder="Ej: 5000">
+                            <label for="lost-wages" data-i18n="calculator.lostWages">Lost Wages ($)</label>
+                            <input type="number" id="lost-wages" class="form-control" placeholder="e.g. 5000">
                         </div>
-                        
+
                         <div class="form-group">
-                            <label for="pain-level">Nivel de Dolor y Sufrimiento</label>
+                            <label for="pain-level" data-i18n="calculator.painLevel">Pain and Suffering Level</label>
                             <select id="pain-level" class="form-control">
-                                <option value="1">Leve</option>
-                                <option value="2" selected>Moderado</option>
-                                <option value="3">Severo</option>
-                                <option value="4">Extremo</option>
+                                <option value="1" data-i18n="calculator.pain.mild">Mild</option>
+                                <option value="2" selected data-i18n="calculator.pain.moderate">Moderate</option>
+                                <option value="3" data-i18n="calculator.pain.severe">Severe</option>
+                                <option value="4" data-i18n="calculator.pain.extreme">Extreme</option>
                             </select>
                         </div>
-                        
-                        <button type="button" id="calculate-btn" class="btn btn-primary" style="width: 100%;">Calcular Compensación</button>
+
+                        <button type="button" id="calculate-btn" class="btn btn-primary" style="width: 100%;" data-i18n="calculator.calculate">Calculate Compensation</button>
                     </form>
                 </div>
-                
+
                 <div class="calculator-result">
-                    <h3>Su Compensación Estimada</h3>
-                    <div class="result-amount">$0</div>
-                    <p>Esta es una estimación preliminar. Contacte con nosotros para una evaluación precisa de su caso.</p>
-                    <a href="#contact" class="btn btn-secondary" style="margin-top: 1.5rem;">Evaluación Gratuita</a>
+                    <h3 data-i18n="calculator.estimatedComp">Your Estimated Compensation</h3>
+                    <div class="result-amount-calc">$0</div>
+                    <p data-i18n="calculator.disclaimer">This is a preliminary estimate. Contact us for an accurate evaluation of your case.</p>
+                    <a href="#contact" class="btn btn-secondary" style="margin-top: 1.5rem;" data-i18n="calculator.freeEval">Free Evaluation</a>
                 </div>
             </div>
         </div>
@@ -953,98 +1571,68 @@
     <section class="testimonials" id="testimonials">
         <div class="container">
             <div class="section-title">
-                <h2>Testimonios de Clientes</h2>
-                <p>Lo que nuestros clientes dicen sobre nuestra representación legal</p>
+                <h2><span class="highlight" data-i18n="testimonials.title">Client Testimonials</span></h2>
+                <p data-i18n="testimonials.subtitle">What our clients say about our legal representation</p>
             </div>
-            
+
             <div class="testimonials-grid">
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "El Sr. Bayona manejó mi caso con detalle y precisión. Completamente recomiendo sus servicios!"
+                <div class="testimonial-card">
+                    <div class="testimonial-text" data-i18n="testimonials.test1.text">
+                        "Mr. Bayona handled my case with detail and precision. I completely recommend his services!"
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">GJ</div>
                         <div class="author-info">
                             <h4>Georgina J.</h4>
                             <p>Madera, CA</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "El Abogado Eber Bayona es, por mucho, el Mejor Abogado de Lesiones Personales en esta Arena. Su experiencia y capacidad para obtener los mejores resultados supera a cualquier abogado que conozco..."
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text" data-i18n="testimonials.test2.text">
+                        "Attorney Eber Bayona is, by far, the Best Personal Injury Attorney in this Arena. His experience and ability to obtain the best results surpasses any attorney I know..."
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">JT</div>
                         <div class="author-info">
                             <h4>Jay T.</h4>
                             <p>Los Angeles, CA</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "Después de mi accidente de moto, Eber y su equipo se encargaron de todo. Obtuvieron el máximo acuerdo posible y me ayudaron con todas mis facturas médicas. ¡Altamente recomendados!"
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text" data-i18n="testimonials.test3.text">
+                        "After my motorcycle accident, Eber and his team took care of everything. They got the maximum settlement possible and helped me with all my medical bills. Highly recommended!"
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">ML</div>
                         <div class="author-info">
                             <h4>Miguel L.</h4>
                             <p>Irvine, CA</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog Section -->
-    <section class="blog" id="blog">
-        <div class="container">
-            <div class="section-title">
-                <h2>Blog y Noticias Legales</h2>
-                <p>Manténgase informado con nuestros artículos sobre leyes de accidentes y lesiones personales</p>
-            </div>
-            
-            <div class="blog-grid">
-                <div class="blog-card fade-in">
-                    <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar"></i> 15 Jun 2023</span>
-                            <span><i class="far fa-clock"></i> 5 min lectura</span>
-                        </div>
-                        <h3 class="blog-title">¿Qué Hacer Después de un Accidente de Auto en California?</h3>
-                        <p class="blog-excerpt">Guía paso a paso para proteger sus derechos después de un accidente automovilístico en California.</p>
-                        <a href="#" class="btn btn-primary">Leer Más</a>
-                    </div>
-                </div>
-                
-                <div class="blog-card fade-in">
-                    <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25856cd63?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar"></i> 2 Jun 2023</span>
-                            <span><i class="far fa-clock"></i> 4 min lectura</span>
-                        </div>
-                        <h3 class="blog-title">Compensación por Lesiones de Resbalón y Caída</h3>
-                        <p class="blog-excerpt">Conozca sus derechos cuando se lesiona debido a condiciones peligrosas en una propiedad.</p>
-                        <a href="#" class="btn btn-primary">Leer Más</a>
-                    </div>
-                </div>
-                
-                <div class="blog-card fade-in">
-                    <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar"></i> 20 May 2023</span>
-                            <span><i class="far fa-clock"></i> 6 min lectura</span>
-                        </div>
-                        <h3 class="blog-title">Límites de Tiempo para Presentar una Demanda por Lesiones</h3>
-                        <p class="blog-excerpt">Entienda el estatuto de limitaciones en casos de lesiones personales en California.</p>
-                        <a href="#" class="btn btn-primary">Leer Más</a>
                     </div>
                 </div>
             </div>
@@ -1055,23 +1643,30 @@
     <section class="about" id="about">
         <div class="container">
             <div class="about-container">
-                <div class="about-image">
-                    <!-- Imagen de fondo aplicada via CSS -->
-                </div>
-                
+                <div class="about-image"></div>
+
                 <div class="about-content">
-                    <h2>Sobre Eber Bayona</h2>
-                    <p>Eber Bayona es un abogado litigante con más de 10 años de experiencia representando a víctimas de accidentes en California y otros estados. Creció en la ciudad de Nueva York y le encanta viajar a nuevos lugares en cada oportunidad.</p>
-                    <p>Eber forma parte de la junta directiva de la Biddy Mason Charitable Foundation de la First A.M.E. Church, la iglesia negra más antigua de Los Ángeles.</p>
-                    <p>Ha ejercido la ley Pro-Hoc Vice en varios estados, como Florida, Arizona, Washington, Nueva York e Illinois.</p>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Educación</h3>
-                    <ul style="list-style-type: none; margin-top: 1rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-graduation-cap" style="color: var(--secondary); margin-right: 10px;"></i> Western State College of Law (Juris Doctor)</li>
-                        <li><i class="fas fa-graduation-cap" style="color: var(--secondary); margin-right: 10px;"></i> Tufts University (Licenciatura en Relaciones Internacionales)</li>
+                    <h2>
+                        <span data-i18n="about.title1">About</span>
+                        <span class="highlight">Eber Bayona</span>
+                    </h2>
+                    <p data-i18n="about.p1">Eber Bayona is a trial attorney with over 10 years of experience representing accident victims in California and other states. He grew up in New York City and loves to travel to new places at every opportunity.</p>
+                    <p data-i18n="about.p2">Eber serves on the board of directors of the Biddy Mason Charitable Foundation of the First A.M.E. Church, the oldest Black church in Los Angeles.</p>
+                    <p data-i18n="about.p3">He has practiced law Pro-Hoc Vice in several states, such as Florida, Arizona, Washington, New York and Illinois.</p>
+
+                    <h3 style="margin-top: 2rem; color: var(--text-primary);" data-i18n="about.education">Education</h3>
+                    <ul class="education-list">
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <span data-i18n="about.edu1">Western State College of Law (Juris Doctor)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <span data-i18n="about.edu2">Tufts University (Bachelor's Degree in International Relations)</span>
+                        </li>
                     </ul>
-                    
-                    <a href="#contact" class="btn btn-primary" style="margin-top: 2rem;">Consulta con Eber</a>
+
+                    <a href="#contact" class="btn btn-primary" style="margin-top: 2rem;" data-i18n="about.cta">Consult with Eber</a>
                 </div>
             </div>
         </div>
@@ -1082,113 +1677,121 @@
         <div class="container">
             <div class="contact-container">
                 <div class="contact-info">
-                    <h2>Contacte a Bayona Law Group</h2>
-                    <p>Estamos disponibles 24/7 para consultas gratuitas. No pague hasta que ganemos su caso.</p>
-                    
+                    <h2 data-i18n="contact.title">Contact Bayona Law Group</h2>
+                    <p data-i18n="contact.subtitle">We are available 24/7 for free consultations. You don't pay until we win your case.</p>
+
                     <div class="contact-details">
                         <div class="contact-item">
                             <div class="contact-icon">
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
                             <div>
-                                <h4>Dirección</h4>
+                                <h4 data-i18n="contact.address.title">Address</h4>
                                 <p>19800 MacArthur Blvd, Ste 300<br>Irvine, CA 92612</p>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item">
                             <div class="contact-icon">
                                 <i class="fas fa-phone"></i>
                             </div>
                             <div>
-                                <h4>Teléfono</h4>
+                                <h4 data-i18n="contact.phone.title">Phone</h4>
                                 <p>1 (323) 632-3061</p>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item">
                             <div class="contact-icon">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div>
-                                <h4>Email</h4>
+                                <h4 data-i18n="contact.email.title">Email</h4>
                                 <p>eberbayona@gmail.com</p>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item">
                             <div class="contact-icon">
                                 <i class="fas fa-clock"></i>
                             </div>
                             <div>
-                                <h4>Horario</h4>
-                                <p>Abierto 24 horas, 7 días a la semana</p>
+                                <h4 data-i18n="contact.hours.title">Hours</h4>
+                                <p data-i18n="contact.hours.text">Open 24 hours, 7 days a week</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="contact-form">
-                    <h3>Consulta Gratuita</h3>
+                    <h3 data-i18n="contact.form.title">Free Consultation</h3>
                     <form id="contact-form">
                         <div class="form-group">
-                            <input type="text" class="form-control" placeholder="Su Nombre" required>
+                            <input type="text" class="form-control" placeholder="Your Name" data-placeholder="contact.form.name" required>
                         </div>
-                        
+
                         <div class="form-group">
-                            <input type="tel" class="form-control" placeholder="Su Teléfono" required>
+                            <input type="tel" class="form-control" placeholder="Your Phone" data-placeholder="contact.form.phone" required>
                         </div>
-                        
+
                         <div class="form-group">
-                            <input type="email" class="form-control" placeholder="Su Email">
+                            <input type="email" class="form-control" placeholder="Your Email" data-placeholder="contact.form.email">
                         </div>
-                        
+
                         <div class="form-group">
                             <select class="form-control" required>
-                                <option value="">Tipo de Caso</option>
-                                <option value="car">Accidente de Auto</option>
-                                <option value="motorcycle">Accidente de Motocicleta</option>
-                                <option value="truck">Accidente de Camión</option>
-                                <option value="slip">Resbalón y Caída</option>
-                                <option value="pedestrian">Accidente de Peatón</option>
-                                <option value="work">Accidente Laboral</option>
-                                <option value="other">Otro</option>
+                                <option value="" data-i18n="contact.form.caseType">Case Type</option>
+                                <option value="car" data-i18n="calculator.types.car">Car Accident</option>
+                                <option value="motorcycle" data-i18n="calculator.types.motorcycle">Motorcycle Accident</option>
+                                <option value="truck" data-i18n="calculator.types.truck">Truck Accident</option>
+                                <option value="slip" data-i18n="calculator.types.slip">Slip and Fall</option>
+                                <option value="pedestrian" data-i18n="calculator.types.pedestrian">Pedestrian Accident</option>
+                                <option value="work" data-i18n="calculator.types.work">Work Accident</option>
+                                <option value="other" data-i18n="contact.form.other">Other</option>
                             </select>
                         </div>
-                        
+
                         <div class="form-group">
-                            <textarea class="form-control" rows="4" placeholder="Describa su accidente"></textarea>
+                            <textarea class="form-control" rows="4" placeholder="Describe your accident" data-placeholder="contact.form.describe"></textarea>
                         </div>
-                        
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.form.submit">Submit Inquiry</button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AI Assistant -->
-    <div class="ai-assistant">
+    <!-- AI Assistant Floating -->
+    <div class="ai-assistant-float">
         <div class="ai-chatbot" id="ai-chatbot">
             <div class="ai-header">
-                <div class="ai-title">Asistente Virtual Bayona Law</div>
+                <div class="ai-title">
+                    <i class="fas fa-robot"></i>
+                    <span data-i18n="ai.chatTitle">Bayona Law AI Assistant</span>
+                </div>
                 <button class="ai-close" id="ai-close">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <div class="ai-messages" id="ai-messages">
-                <div class="message ai-message">
-                    ¡Hola! Soy el asistente virtual de Bayona Law Group. ¿En qué puedo ayudarle hoy? Puedo ayudarle a programar una cita, responder preguntas sobre casos de accidentes o conectarle con nuestro equipo legal.
+                <div class="message ai-message" data-i18n="ai.chat.welcome">
+                    Hello! I'm the AI assistant for Bayona Law Group. How can I help you today? I can help you schedule an appointment, answer questions about accident cases, or connect you with our legal team.
                 </div>
             </div>
             <div class="ai-input">
-                <input type="text" class="ai-input-field" id="ai-input" placeholder="Escriba su mensaje...">
-                <button class="ai-send" id="ai-send">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+                <input type="text" class="ai-input-field" id="ai-input" placeholder="Type your message..." data-placeholder="ai.chat.placeholder">
+                <div class="ai-controls">
+                    <button class="ai-voice" id="ai-voice" title="Voice input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="ai-send" id="ai-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
             </div>
         </div>
-        
+
         <div class="ai-toggle" id="ai-toggle">
             <i class="fas fa-robot"></i>
         </div>
@@ -1200,35 +1803,34 @@
             <div class="footer-container">
                 <div class="footer-col">
                     <h3>Bayona Law Group</h3>
-                    <p>Abogados de accidentes con experiencia en California. Representación legal compasiva y agresiva para víctimas de lesiones personales.</p>
+                    <p data-i18n="footer.desc">Experienced accident attorneys in California. Compassionate and aggressive legal representation for personal injury victims.</p>
                 </div>
-                
+
                 <div class="footer-col">
-                    <h3>Enlaces Rápidos</h3>
+                    <h3 data-i18n="footer.quickLinks">Quick Links</h3>
                     <ul class="footer-links">
-                        <li><a href="#home">Inicio</a></li>
-                        <li><a href="#services">Servicios</a></li>
-                        <li><a href="#about">Sobre Eber</a></li>
-                        <li><a href="#calculator">Calculadora</a></li>
-                        <li><a href="#testimonials">Testimonios</a></li>
-                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                        <li><a href="#about" data-i18n="nav.about">About Eber</a></li>
+                        <li><a href="#calculator" data-i18n="nav.calculator">Calculator</a></li>
+                        <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-col">
-                    <h3>Servicios Legales</h3>
+                    <h3 data-i18n="footer.legalServices">Legal Services</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Accidentes de Auto</a></li>
-                        <li><a href="#">Lesiones Personales</a></li>
-                        <li><a href="#">Responsabilidad de Propiedad</a></li>
-                        <li><a href="#">Muerte por Negligencia</a></li>
-                        <li><a href="#">Accidentes de Camión</a></li>
-                        <li><a href="#">Accidentes de Motocicleta</a></li>
+                        <li><a href="#" data-i18n="calculator.types.car">Car Accidents</a></li>
+                        <li><a href="#" data-i18n="services.personal.title">Personal Injury</a></li>
+                        <li><a href="#" data-i18n="services.property.title">Property Liability</a></li>
+                        <li><a href="#" data-i18n="services.wrongful.title">Wrongful Death</a></li>
+                        <li><a href="#" data-i18n="calculator.types.truck">Truck Accidents</a></li>
+                        <li><a href="#" data-i18n="calculator.types.motorcycle">Motorcycle Accidents</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-col">
-                    <h3>Contacto</h3>
+                    <h3 data-i18n="nav.contact">Contact</h3>
                     <ul class="footer-links">
                         <li><a href="tel:13236323061"><i class="fas fa-phone"></i> 1 (323) 632-3061</a></li>
                         <li><a href="mailto:eberbayona@gmail.com"><i class="fas fa-envelope"></i> eberbayona@gmail.com</a></li>
@@ -1236,50 +1838,512 @@
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; 2023 Bayona Law Group. Todos los derechos reservados.</p>
+                <p>&copy; 2024 Bayona Law Group. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
+        // Translations
+        const translations = {
+            en: {
+                siteName: "Bayona Law Group",
+                nav: {
+                    home: "Home",
+                    results: "Results",
+                    services: "Services",
+                    about: "About Eber",
+                    calculator: "Calculator",
+                    testimonials: "Testimonials",
+                    contact: "Contact"
+                },
+                hero: {
+                    title1: "Accident Attorney in",
+                    subtitle: "Expert legal representation for accident victims. Millions recovered for our clients. Free consultation 24/7.",
+                    cta1: "Free Consultation",
+                    cta2: "Call Us Now"
+                },
+                results: {
+                    title1: "Proven Results",
+                    subtitle: "Millions Recovered for Our Clients. Here Are Some of Our Victories.",
+                    case1: {
+                        title: "Pedestrian Fatality",
+                        desc: "Compensation for a family in Mexico after the tragic loss of a loved one in a pedestrian accident in California."
+                    },
+                    case2: {
+                        title: "Bus vs. Car Collision",
+                        desc: "Million-dollar settlement for a victim injured in a bus and car collision on the 405 freeway, resulting in serious injuries."
+                    },
+                    case3: {
+                        title: "Commercial Truck vs. Auto",
+                        desc: "Our client was involved in an accident between a commercial truck and their car in San Diego, CA. This result was possible thanks to our experience."
+                    },
+                    case4: {
+                        title: "Freeway Truck vs. Auto Collision",
+                        desc: "Collision between a truck and a car on Freeway 15. We successfully proved the truck driver's negligence and secured justice for our client."
+                    },
+                    case5: {
+                        title: "Private Property Fall",
+                        desc: "The plaintiff suffered a traumatic brain injury after falling through a sidewalk opening near the entrance of a bar."
+                    },
+                    case6: {
+                        title: "Bus vs. Pedestrian",
+                        desc: "A school bus made a left turn at an intersection and struck a pedestrian due to the driver's negligence in not yielding the right of way."
+                    },
+                    case7: {
+                        title: "Injured Car Passenger",
+                        desc: "$2 million settlement for a passenger injured in a car accident on Freeway 5. Our team fought to get the compensation our client deserved."
+                    },
+                    case8: {
+                        title: "Warehouse Negligence",
+                        desc: "Lack of safety measures caused a work negligence accident for our client who worked in a tile warehouse, causing injuries."
+                    },
+                    case9: {
+                        title: "Tenant Fall",
+                        desc: "Our client fell from a staircase while working on the remodeling-construction of an apartment building."
+                    }
+                },
+                ai: {
+                    title1: "Meet Our",
+                    title2: "AI Legal Assistant",
+                    desc1: "Experience the future of legal consultation with our advanced AI-powered assistant. Available 24/7 to answer your questions, schedule consultations, and provide initial case assessments.",
+                    desc2: "Powered by cutting-edge technology including natural language processing and text-to-speech capabilities, our AI assistant provides a conversational experience that feels natural and intuitive.",
+                    feature1: "24/7 Instant Responses",
+                    feature2: "Voice Interaction with TTS Technology",
+                    feature3: "Multilingual Support (English & Spanish)",
+                    feature4: "Instant Case Evaluation",
+                    feature5: "Easy Appointment Scheduling",
+                    assistantName: "Legal AI Assistant",
+                    status: "Online & Ready to Help",
+                    demo: {
+                        message: "Hello! I'm your AI legal assistant. I can help you understand your rights, estimate your case value, and connect you with our expert legal team. How can I assist you today?",
+                        cta: "Start Conversation"
+                    },
+                    chatTitle: "Bayona Law AI Assistant",
+                    chat: {
+                        welcome: "Hello! I'm the AI assistant for Bayona Law Group. How can I help you today? I can help you schedule an appointment, answer questions about accident cases, or connect you with our legal team.",
+                        placeholder: "Type your message..."
+                    }
+                },
+                services: {
+                    title: "Specialized Legal Services",
+                    subtitle: "We represent accident victims in all types of personal injury cases",
+                    auto: {
+                        title: "Auto Accidents",
+                        desc: "Specialized representation in vehicular collisions, including car, motorcycle and truck accidents."
+                    },
+                    personal: {
+                        title: "Personal Injury",
+                        desc: "Compensation for bodily, brain, spinal cord injuries and other serious injuries."
+                    },
+                    property: {
+                        title: "Property Liability",
+                        desc: "Slip and fall cases, dangerous property conditions and security negligence."
+                    },
+                    wrongful: {
+                        title: "Wrongful Death",
+                        desc: "Compassionate representation for families who have lost loved ones due to negligence."
+                    }
+                },
+                calculator: {
+                    title: "Compensation Calculator",
+                    subtitle: "Estimate the potential value of your accident case (for informational purposes only)",
+                    accidentType: "Accident Type",
+                    selectType: "Select a type",
+                    types: {
+                        car: "Car Accident",
+                        motorcycle: "Motorcycle Accident",
+                        truck: "Truck Accident",
+                        slip: "Slip and Fall",
+                        pedestrian: "Pedestrian Accident",
+                        work: "Work Accident"
+                    },
+                    medicalBills: "Medical Expenses ($)",
+                    lostWages: "Lost Wages ($)",
+                    painLevel: "Pain and Suffering Level",
+                    pain: {
+                        mild: "Mild",
+                        moderate: "Moderate",
+                        severe: "Severe",
+                        extreme: "Extreme"
+                    },
+                    calculate: "Calculate Compensation",
+                    estimatedComp: "Your Estimated Compensation",
+                    disclaimer: "This is a preliminary estimate. Contact us for an accurate evaluation of your case.",
+                    freeEval: "Free Evaluation"
+                },
+                testimonials: {
+                    title: "Client Testimonials",
+                    subtitle: "What our clients say about our legal representation",
+                    test1: {
+                        text: "Mr. Bayona handled my case with detail and precision. I completely recommend his services!"
+                    },
+                    test2: {
+                        text: "Attorney Eber Bayona is, by far, the Best Personal Injury Attorney in this Arena. His experience and ability to obtain the best results surpasses any attorney I know..."
+                    },
+                    test3: {
+                        text: "After my motorcycle accident, Eber and his team took care of everything. They got the maximum settlement possible and helped me with all my medical bills. Highly recommended!"
+                    }
+                },
+                about: {
+                    title1: "About",
+                    p1: "Eber Bayona is a trial attorney with over 10 years of experience representing accident victims in California and other states. He grew up in New York City and loves to travel to new places at every opportunity.",
+                    p2: "Eber serves on the board of directors of the Biddy Mason Charitable Foundation of the First A.M.E. Church, the oldest Black church in Los Angeles.",
+                    p3: "He has practiced law Pro-Hoc Vice in several states, such as Florida, Arizona, Washington, New York and Illinois.",
+                    education: "Education",
+                    edu1: "Western State College of Law (Juris Doctor)",
+                    edu2: "Tufts University (Bachelor's Degree in International Relations)",
+                    cta: "Consult with Eber"
+                },
+                contact: {
+                    title: "Contact Bayona Law Group",
+                    subtitle: "We are available 24/7 for free consultations. You don't pay until we win your case.",
+                    address: {
+                        title: "Address"
+                    },
+                    phone: {
+                        title: "Phone"
+                    },
+                    email: {
+                        title: "Email"
+                    },
+                    hours: {
+                        title: "Hours",
+                        text: "Open 24 hours, 7 days a week"
+                    },
+                    form: {
+                        title: "Free Consultation",
+                        name: "Your Name",
+                        phone: "Your Phone",
+                        email: "Your Email",
+                        caseType: "Case Type",
+                        other: "Other",
+                        describe: "Describe your accident",
+                        submit: "Submit Inquiry"
+                    }
+                },
+                footer: {
+                    desc: "Experienced accident attorneys in California. Compassionate and aggressive legal representation for personal injury victims.",
+                    quickLinks: "Quick Links",
+                    legalServices: "Legal Services"
+                }
+            },
+            es: {
+                siteName: "Bayona Law Group",
+                nav: {
+                    home: "Inicio",
+                    results: "Resultados",
+                    services: "Servicios",
+                    about: "Sobre Eber",
+                    calculator: "Calculadora",
+                    testimonials: "Testimonios",
+                    contact: "Contacto"
+                },
+                hero: {
+                    title1: "Abogado de Accidentes en",
+                    subtitle: "Representación legal experta para víctimas de accidentes. Millones recuperados para nuestros clientes. Consulta gratuita 24/7.",
+                    cta1: "Consulta Gratuita",
+                    cta2: "Llámanos Ahora"
+                },
+                results: {
+                    title1: "Resultados Comprobados",
+                    subtitle: "Millones Recuperados para Nuestros Clientes. Estas Son Algunas de Nuestras Victorias.",
+                    case1: {
+                        title: "Peatón Fallecido",
+                        desc: "Compensación para una familia en México después de la trágica pérdida de un ser querido en un accidente peatonal en California."
+                    },
+                    case2: {
+                        title: "Colisión Autobús vs Auto",
+                        desc: "Acuerdo millonario para una víctima lesionada en una colisión de autobús y auto en la autopista 405, resultando en lesiones graves."
+                    },
+                    case3: {
+                        title: "Camión Comercial vs Auto",
+                        desc: "Nuestro cliente estuvo involucrado en un accidente entre un camión comercial y su auto en San Diego, CA. Este resultado fue posible gracias a nuestra experiencia."
+                    },
+                    case4: {
+                        title: "Colisión Camión vs Auto en Autopista",
+                        desc: "Colisión entre un camión y un auto en la Autopista 15. Probamos exitosamente la negligencia del conductor del camión y aseguramos justicia para nuestro cliente."
+                    },
+                    case5: {
+                        title: "Caída en Propiedad Privada",
+                        desc: "El demandante sufrió una lesión cerebral traumática después de caer por una abertura en la acera cerca de la entrada de un bar."
+                    },
+                    case6: {
+                        title: "Autobús vs Peatón",
+                        desc: "Un autobús escolar giró a la izquierda en una intersección y golpeó a un peatón debido a la negligencia del conductor al no ceder el paso."
+                    },
+                    case7: {
+                        title: "Pasajero de Auto Lesionado",
+                        desc: "Acuerdo de $2 millones para un pasajero lesionado en un accidente de auto en la Autopista 5. Nuestro equipo luchó para obtener la compensación que nuestro cliente merecía."
+                    },
+                    case8: {
+                        title: "Negligencia en Almacén",
+                        desc: "La falta de medidas de seguridad causó un accidente por negligencia laboral para nuestro cliente que trabajaba en un almacén de azulejos, causando lesiones."
+                    },
+                    case9: {
+                        title: "Caída de Inquilino",
+                        desc: "Nuestro cliente cayó de una escalera mientras trabajaba en la remodelación-construcción de un edificio de apartamentos."
+                    }
+                },
+                ai: {
+                    title1: "Conoce a Nuestro",
+                    title2: "Asistente Legal IA",
+                    desc1: "Experimenta el futuro de la consulta legal con nuestro asistente avanzado con IA. Disponible 24/7 para responder tus preguntas, programar consultas y proporcionar evaluaciones iniciales de casos.",
+                    desc2: "Impulsado por tecnología de vanguardia que incluye procesamiento de lenguaje natural y capacidades de texto a voz, nuestro asistente IA proporciona una experiencia conversacional que se siente natural e intuitiva.",
+                    feature1: "Respuestas Instantáneas 24/7",
+                    feature2: "Interacción por Voz con Tecnología TTS",
+                    feature3: "Soporte Multilingüe (Inglés y Español)",
+                    feature4: "Evaluación Instantánea de Casos",
+                    feature5: "Programación de Citas Fácil",
+                    assistantName: "Asistente Legal IA",
+                    status: "En Línea y Listo para Ayudar",
+                    demo: {
+                        message: "¡Hola! Soy tu asistente legal IA. Puedo ayudarte a entender tus derechos, estimar el valor de tu caso y conectarte con nuestro equipo legal experto. ¿Cómo puedo asistirte hoy?",
+                        cta: "Iniciar Conversación"
+                    },
+                    chatTitle: "Asistente IA Bayona Law",
+                    chat: {
+                        welcome: "¡Hola! Soy el asistente IA de Bayona Law Group. ¿En qué puedo ayudarte hoy? Puedo ayudarte a programar una cita, responder preguntas sobre casos de accidentes o conectarte con nuestro equipo legal.",
+                        placeholder: "Escribe tu mensaje..."
+                    }
+                },
+                services: {
+                    title: "Servicios Legales Especializados",
+                    subtitle: "Representamos a víctimas de accidentes en todos los tipos de casos de lesiones personales",
+                    auto: {
+                        title: "Accidentes de Auto",
+                        desc: "Representación especializada en colisiones vehiculares, incluyendo accidentes de coche, motocicleta y camiones."
+                    },
+                    personal: {
+                        title: "Lesiones Personales",
+                        desc: "Compensación por lesiones corporales, cerebrales, de médula espinal y otras lesiones graves."
+                    },
+                    property: {
+                        title: "Responsabilidad de Propiedad",
+                        desc: "Casos de resbalones y caídas, condiciones peligrosas en propiedades y negligencia en seguridad."
+                    },
+                    wrongful: {
+                        title: "Muerte por Negligencia",
+                        desc: "Representación compasiva para familias que han perdido seres queridos debido a negligencia."
+                    }
+                },
+                calculator: {
+                    title: "Calculadora de Compensación",
+                    subtitle: "Estime el valor potencial de su caso de accidente (solo con fines informativos)",
+                    accidentType: "Tipo de Accidente",
+                    selectType: "Seleccione un tipo",
+                    types: {
+                        car: "Accidente de Auto",
+                        motorcycle: "Accidente de Motocicleta",
+                        truck: "Accidente de Camión",
+                        slip: "Resbalón y Caída",
+                        pedestrian: "Accidente de Peatón",
+                        work: "Accidente Laboral"
+                    },
+                    medicalBills: "Gastos Médicos ($)",
+                    lostWages: "Salarios Perdidos ($)",
+                    painLevel: "Nivel de Dolor y Sufrimiento",
+                    pain: {
+                        mild: "Leve",
+                        moderate: "Moderado",
+                        severe: "Severo",
+                        extreme: "Extremo"
+                    },
+                    calculate: "Calcular Compensación",
+                    estimatedComp: "Su Compensación Estimada",
+                    disclaimer: "Esta es una estimación preliminar. Contacte con nosotros para una evaluación precisa de su caso.",
+                    freeEval: "Evaluación Gratuita"
+                },
+                testimonials: {
+                    title: "Testimonios de Clientes",
+                    subtitle: "Lo que nuestros clientes dicen sobre nuestra representación legal",
+                    test1: {
+                        text: "El Sr. Bayona manejó mi caso con detalle y precisión. ¡Completamente recomiendo sus servicios!"
+                    },
+                    test2: {
+                        text: "El Abogado Eber Bayona es, por mucho, el Mejor Abogado de Lesiones Personales en esta Arena. Su experiencia y capacidad para obtener los mejores resultados supera a cualquier abogado que conozco..."
+                    },
+                    test3: {
+                        text: "Después de mi accidente de moto, Eber y su equipo se encargaron de todo. Obtuvieron el máximo acuerdo posible y me ayudaron con todas mis facturas médicas. ¡Altamente recomendados!"
+                    }
+                },
+                about: {
+                    title1: "Sobre",
+                    p1: "Eber Bayona es un abogado litigante con más de 10 años de experiencia representando a víctimas de accidentes en California y otros estados. Creció en la ciudad de Nueva York y le encanta viajar a nuevos lugares en cada oportunidad.",
+                    p2: "Eber forma parte de la junta directiva de la Biddy Mason Charitable Foundation de la First A.M.E. Church, la iglesia negra más antigua de Los Ángeles.",
+                    p3: "Ha ejercido la ley Pro-Hoc Vice en varios estados, como Florida, Arizona, Washington, Nueva York e Illinois.",
+                    education: "Educación",
+                    edu1: "Western State College of Law (Juris Doctor)",
+                    edu2: "Tufts University (Licenciatura en Relaciones Internacionales)",
+                    cta: "Consulta con Eber"
+                },
+                contact: {
+                    title: "Contacte a Bayona Law Group",
+                    subtitle: "Estamos disponibles 24/7 para consultas gratuitas. No pague hasta que ganemos su caso.",
+                    address: {
+                        title: "Dirección"
+                    },
+                    phone: {
+                        title: "Teléfono"
+                    },
+                    email: {
+                        title: "Email"
+                    },
+                    hours: {
+                        title: "Horario",
+                        text: "Abierto 24 horas, 7 días a la semana"
+                    },
+                    form: {
+                        title: "Consulta Gratuita",
+                        name: "Su Nombre",
+                        phone: "Su Teléfono",
+                        email: "Su Email",
+                        caseType: "Tipo de Caso",
+                        other: "Otro",
+                        describe: "Describa su accidente",
+                        submit: "Enviar Consulta"
+                    }
+                },
+                footer: {
+                    desc: "Abogados de accidentes con experiencia en California. Representación legal compasiva y agresiva para víctimas de lesiones personales.",
+                    quickLinks: "Enlaces Rápidos",
+                    legalServices: "Servicios Legales"
+                }
+            }
+        };
+
+        let currentLang = 'en';
+        let isListening = false;
+        let recognition = null;
+
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('ai-input').value = transcript;
+                processUserInput();
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                document.getElementById('ai-voice').classList.remove('listening');
+            };
+        }
+
+        // Text to Speech Function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = currentLang === 'en' ? 'en-US' : 'es-ES';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Language Switcher
+        function updateContent(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const keys = element.getAttribute('data-i18n').split('.');
+                let value = t;
+
+                for (const key of keys) {
+                    value = value[key];
+                }
+
+                if (value) {
+                    element.textContent = value;
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-placeholder]').forEach(element => {
+                const keys = element.getAttribute('data-placeholder').split('.');
+                let value = t;
+
+                for (const key of keys) {
+                    value = value[key];
+                }
+
+                if (value) {
+                    element.placeholder = value;
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+
+        // Language button handlers
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                updateContent(lang);
+            });
+        });
+
         // Calculator functionality
         document.getElementById('calculate-btn').addEventListener('click', function() {
             const medicalBills = parseFloat(document.getElementById('medical-bills').value) || 0;
             const lostWages = parseFloat(document.getElementById('lost-wages').value) || 0;
             const painLevel = parseFloat(document.getElementById('pain-level').value);
-            
-            // Base calculation
+
             let compensation = medicalBills + lostWages;
-            
-            // Add multiplier for pain and suffering
             compensation *= painLevel;
-            
-            // Add base amount for general damages
             compensation += 5000;
-            
-            // Format and display result
-            const resultElement = document.querySelector('.result-amount');
+
+            const resultElement = document.querySelector('.result-amount-calc');
             resultElement.textContent = '$' + compensation.toLocaleString('en-US', {maximumFractionDigits: 0});
         });
-        
+
         // AI Assistant functionality
         const aiToggle = document.getElementById('ai-toggle');
         const aiChatbot = document.getElementById('ai-chatbot');
         const aiClose = document.getElementById('ai-close');
         const aiSend = document.getElementById('ai-send');
+        const aiVoice = document.getElementById('ai-voice');
         const aiInput = document.getElementById('ai-input');
         const aiMessages = document.getElementById('ai-messages');
-        
+
         aiToggle.addEventListener('click', function() {
             aiChatbot.style.display = 'flex';
         });
-        
+
         aiClose.addEventListener('click', function() {
             aiChatbot.style.display = 'none';
         });
-        
+
+        // Voice input handler
+        aiVoice.addEventListener('click', function() {
+            if (!recognition) {
+                alert('Speech recognition is not supported in your browser.');
+                return;
+            }
+
+            if (!isListening) {
+                recognition.lang = currentLang === 'en' ? 'en-US' : 'es-ES';
+                recognition.start();
+                isListening = true;
+                this.classList.add('listening');
+            } else {
+                recognition.stop();
+                isListening = false;
+                this.classList.remove('listening');
+            }
+        });
+
         function addMessage(text, isUser) {
             const messageDiv = document.createElement('div');
             messageDiv.classList.add('message');
@@ -1287,89 +2351,105 @@
             messageDiv.textContent = text;
             aiMessages.appendChild(messageDiv);
             aiMessages.scrollTop = aiMessages.scrollHeight;
+
+            // If it's an AI message, speak it
+            if (!isUser) {
+                speakText(text);
+            }
         }
-        
+
         function processUserInput() {
             const userText = aiInput.value.trim();
             if (userText === '') return;
-            
+
             addMessage(userText, true);
             aiInput.value = '';
-            
-            // Simulate AI response (in a real implementation, this would connect to a backend)
+
             setTimeout(() => {
                 let response = '';
-                
-                if (userText.toLowerCase().includes('cita') || userText.toLowerCase().includes('appointment')) {
-                    response = "Puedo ayudarle a programar una cita. Por favor, proporcione su disponibilidad (fecha y hora preferidas) y me conectaré con nuestro equipo de programación.";
-                } else if (userText.toLowerCase().includes('caso') || userText.toLowerCase().includes('case')) {
-                    response = "Para evaluar su caso, necesitaría saber más detalles: tipo de accidente, fecha, lesiones sufridas y gastos médicos. ¿Puede proporcionar esta información?";
-                } else if (userText.toLowerCase().includes('costo') || userText.toLowerCase().includes('cost')) {
-                    response = "Trabajamos en base a contingencia, lo que significa que no paga honorarios a menos que ganemos su caso. La consulta inicial es siempre gratuita.";
-                } else if (userText.toLowerCase().includes('tiempo') || userText.toLowerCase().includes('time')) {
-                    response = "El tiempo para resolver un caso varía según su complejidad. Los casos simples pueden tomar meses, mientras que los más complejos pueden llevar años. ¿Le gustaría que evalúe su caso específico?";
+                const lowerText = userText.toLowerCase();
+
+                if (lowerText.includes('appointment') || lowerText.includes('cita') || lowerText.includes('schedule')) {
+                    response = currentLang === 'en'
+                        ? "I can help you schedule an appointment. Please provide your availability (preferred date and time) and I'll connect you with our scheduling team."
+                        : "Puedo ayudarte a programar una cita. Por favor, proporciona tu disponibilidad (fecha y hora preferidas) y te conectaré con nuestro equipo de programación.";
+                } else if (lowerText.includes('case') || lowerText.includes('caso')) {
+                    response = currentLang === 'en'
+                        ? "To evaluate your case, I would need to know more details: type of accident, date, injuries suffered and medical expenses. Can you provide this information?"
+                        : "Para evaluar tu caso, necesitaría saber más detalles: tipo de accidente, fecha, lesiones sufridas y gastos médicos. ¿Puedes proporcionar esta información?";
+                } else if (lowerText.includes('cost') || lowerText.includes('fee') || lowerText.includes('costo') || lowerText.includes('precio')) {
+                    response = currentLang === 'en'
+                        ? "We work on a contingency basis, which means you don't pay attorney fees unless we win your case. The initial consultation is always free."
+                        : "Trabajamos en base a contingencia, lo que significa que no pagas honorarios a menos que ganemos tu caso. La consulta inicial es siempre gratuita.";
+                } else if (lowerText.includes('time') || lowerText.includes('how long') || lowerText.includes('tiempo') || lowerText.includes('cuánto')) {
+                    response = currentLang === 'en'
+                        ? "The time to resolve a case varies depending on its complexity. Simple cases can take months, while more complex ones can take years. Would you like me to evaluate your specific case?"
+                        : "El tiempo para resolver un caso varía según su complejidad. Los casos simples pueden tomar meses, mientras que los más complejos pueden llevar años. ¿Te gustaría que evalúe tu caso específico?";
                 } else {
-                    response = "Gracias por su mensaje. Para asistencia específica con su caso legal, recomiendo programar una consulta gratuita con nuestro equipo. ¿Le gustaría que le ayude con eso?";
+                    response = currentLang === 'en'
+                        ? "Thank you for your message. For specific assistance with your legal case, I recommend scheduling a free consultation with our team. Would you like me to help you with that?"
+                        : "Gracias por tu mensaje. Para asistencia específica con tu caso legal, recomiendo programar una consulta gratuita con nuestro equipo. ¿Te gustaría que te ayude con eso?";
                 }
-                
+
                 addMessage(response, false);
             }, 1000);
         }
-        
+
         aiSend.addEventListener('click', processUserInput);
-        
+
         aiInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 processUserInput();
             }
         });
-        
+
         // Contact form submission
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // In a real implementation, this would send data to a backend
-            // For now, we'll simulate a successful submission
-            alert('¡Gracias por su consulta! Nos pondremos en contacto con usted dentro de 24 horas.');
+
+            const successMsg = currentLang === 'en'
+                ? 'Thank you for your inquiry! We will contact you within 24 hours.'
+                : '¡Gracias por su consulta! Nos pondremos en contacto con usted dentro de 24 horas.';
+
+            alert(successMsg);
             this.reset();
-            
-            // Simulate WhatsApp message (in a real implementation, this would use Twilio API)
-            console.log('WhatsApp message would be sent here with form data');
         });
-        
-        // Language switcher
-        const langButtons = document.querySelectorAll('.lang-btn');
-        langButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                langButtons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-                
-                // In a real implementation, this would change the site language
-                alert('Idioma cambiado a: ' + this.textContent);
-            });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
         });
-        
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                
+
                 const targetId = this.getAttribute('href');
                 if (targetId === '#') return;
-                
+
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     window.scrollTo({
                         top: targetElement.offsetTop - 80,
                         behavior: 'smooth'
                     });
+
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
                 }
             });
         });
-        
-        // Animation on scroll
-        const fadeElements = document.querySelectorAll('.fade-in');
-        
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1377,33 +2457,18 @@
                     entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, {
-            threshold: 0.1
-        });
-        
-        fadeElements.forEach(element => {
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.result-card, .feature-card, .testimonial-card, .ai-showcase-content').forEach(element => {
             element.style.opacity = 0;
-            element.style.transform = 'translateY(20px)';
+            element.style.transform = 'translateY(30px)';
             element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
             observer.observe(element);
         });
-        
-        // Mobile menu toggle
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const navMenu = document.querySelector('.nav-menu');
-        
-        mobileMenuBtn.addEventListener('click', function() {
-            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
-        });
-        
-        // Adjust menu for window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth > 768) {
-                navMenu.style.display = 'flex';
-            } else {
-                navMenu.style.display = 'none';
-            }
-        });
+
+        // Initialize with English
+        updateContent('en');
     </script>
 </body>
 </html>
